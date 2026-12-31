@@ -85,45 +85,18 @@ Then open <http://localhost:8080>.
 2. Upload `index.html`, `style.css`, `app.js`, the `fonts/` folder, `screenshot.png`, `README.md`, `LICENSE` and `.gitignore`.
 3. Open **Settings → Pages**.
 4. Under **Source**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-5. Wait a minute and open `https://<your-username>.github.io/neurox/`.
+5. Open <https://yahia-elking.github.io/neurox/> (or `https://<your-username>.github.io/neurox/`).
 
 No build step, no workflow file, no environment variables.
 
-## Connecting the AI assistant (optional)
+## Using a custom endpoint or proxy (optional)
 
-A static site cannot hold an API key — anyone can read the source. The assistant therefore calls **your own endpoint**, which keeps the key on the server.
+In **Assistant → Connection → Endpoint**, the URL field is editable so you can point the chat at a regional mirror or your own HTTPS proxy without touching the source code. Requests follow the format of the selected provider:
 
-The page sends:
+- **Google Gemini:** `POST <endpoint>?key=<key>` with `{ "contents": [...], "generationConfig": { ... } }`, expecting `candidates[0].content.parts[].text`.
+- **OpenAI-compatible:** `POST <endpoint>` with `Authorization: Bearer <key>` and `{ "model": "...", "messages": [...] }`, expecting `choices[0].message.content`.
 
-```json
-{ "messages": [{ "role": "user", "content": "hello" }] }
-```
-
-and expects:
-
-```json
-{ "reply": "the model's answer" }
-```
-
-A minimal server (Flask + any provider) looks like this:
-
-```python
-import os
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-
-app = Flask(__name__)
-CORS(app)  # or restrict to your Pages origin
-
-@app.post("/api/chat")
-def chat():
-    history = request.get_json(force=True).get("messages", [])
-    # call your provider here with os.environ["API_KEY"]
-    answer = "..."
-    return jsonify(reply=answer)
-```
-
-Run it, expose it over HTTPS, then paste its URL into **Assistant → Connection → Endpoint**. Requests that fail show the real error in the chat, not a pretend answer.
+Requests that fail show the real status and provider error in the chat, not a pretend answer.
 
 ## Design notes
 
@@ -136,7 +109,7 @@ Run it, expose it over HTTPS, then paste its URL into **Assistant → Connection
 - Asymmetric grids: the stat row and the progress/activity pair are deliberately uneven.
 - Fluid layout: sidebar on desktop, off-canvas drawer on mobile, grids collapse at 1080 / 860 / 620 px.
 - `prefers-reduced-motion` is respected.
-- Self-hosted IBM Plex: three families, no external font request, no CDN, no trackers. The app makes zero network requests until you configure an endpoint.
+- Self-hosted IBM Plex: three families, no external font request, no CDN, no trackers. The app makes zero network requests until you save an API key and send a chat message.
 - Type: a six-step scale with line-height set per size, tracking pulled in on the display sizes, tabular figures on every counter, meter and chart.
 
 ## Keyboard and accessibility

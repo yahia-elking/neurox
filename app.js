@@ -1420,7 +1420,7 @@ const APP = (() => {
       'foot.right': 'no data leaves this browser',
       'dash.eyebrow': '{date}',
       'dash.title': 'everything below runs on this device.',
-      'dash.sub': 'Five tools on one page: a chat that calls the model with your own key, a password and phishing lab, a C++ reference, and daily missions. State stays in this browser.',
+      'dash.sub': 'Four tools on one page: a chat that calls the model with your own key, a password and phishing lab, a C++ reference, and daily missions. State stays in this browser.',
       'dash.cta1': 'Cyber lab',
       'dash.cta2': 'C++ playground',
       'chip.level': 'Level {n} · {name}',
@@ -1601,7 +1601,7 @@ const APP = (() => {
       'foot.right': 'مفيش بيانات بتسيب المتصفح ده',
       'dash.eyebrow': '{date}',
       'dash.title': 'كل حاجة تحت شغالة على الجهاز ده.',
-      'dash.sub': 'خمس أدوات في صفحة واحدة: شات بينادي الموديل بمفتاحك، معمل باسورد وتصيد، مرجع C++، ومهام يومية. الحالة بتتحفظ في المتصفح ده.',
+      'dash.sub': 'أربع أدوات في صفحة واحدة: شات بينادي الموديل بمفتاحك، معمل باسورد وتصيد، مرجع C++، ومهام يومية. الحالة بتتحفظ في المتصفح ده.',
       'dash.cta1': 'معمل الأمن',
       'dash.cta2': 'ملعب C++',
       'chip.level': 'المستوى {n} · {name}',
@@ -2192,7 +2192,7 @@ const APP = (() => {
       label: 'Google Gemini',
       endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
       model: 'gemini-2.0-flash',
-      keyHint: 'Free key from google AI Studio (aistudio.google.com/apikey).'
+      keyHint: 'Free key from Google AI Studio (aistudio.google.com/apikey).'
     },
     openai: {
       label: 'OpenAI-compatible',
@@ -2211,8 +2211,8 @@ const APP = (() => {
   function providerHint(id) {
     if (id === 'gemini') {
       return isArabic()
-        ? 'مفتاح مجاني من google AI Studio (aistudio.google.com/apikey).'
-        : 'Free key from google AI Studio (aistudio.google.com/apikey).';
+        ? 'مفتاح مجاني من Google AI Studio (aistudio.google.com/apikey).'
+        : 'Free key from Google AI Studio (aistudio.google.com/apikey).';
     }
     return isArabic()
       ? 'بيشتغل مع OpenAI و Groq و OpenRouter أو أي سيرفر بنفس صيغة /chat/completions.'
