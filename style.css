@@ -1605,6 +1605,10 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; font-weight: 700; }
 .nx-icon-btn svg { width: 14px; height: 14px; }
 .nx-icon-btn:hover { color: var(--ink); border-color: var(--line-3); background: var(--surface-1); }
 .nx-icon-btn:active { transform: translateY(1px); }
+.nx-icon-btn::after { left: auto; right: 0; transform: translateY(2px); }
+.nx-icon-btn:hover::after, .nx-icon-btn:focus-visible::after { transform: translateY(0); }
+[dir="rtl"] .nx-icon-btn::after { right: auto; left: 14px; transform: translateX(-50%) translateY(2px); }
+[dir="rtl"] .nx-icon-btn:hover::after, [dir="rtl"] .nx-icon-btn:focus-visible::after { transform: translateX(-50%) translateY(0); }
 .nx-kbd {
   font-family: var(--mono);
   font-size: 9.5px;
